@@ -1,0 +1,25 @@
+Phiên bản giao thức: "2026-07-28"
+Khả năng của server: {"prompts":{},"resources":{},"tools":{}}
+[server] sẵn sàng, quyền: issues:read
+tools/list: ["get_issue_status","search_issues"]
+resources/list: ["issues://repositories"]
+prompts/list: ["bao-cao-issue"]
+[server] {"caller":"local","tool":"search_issues","issue_id":null,"result":"OK"}
+
+tools/call search_issues {"repository":"demo/shop","query":"thanh toán","status":"any","cursor":null}
+  isError=false {"is_error":false,"data":{"total":4,"items":[{"issue_id":"SHOP-101","title":"Nút Thanh toán không phản hồi","status":"open"},{"issue_id":"SHOP-102","title":"Trang thanh toán tải chậm","status":"in_progress"},{"issue_id":"SHOP-104","title":"Hoàn tiền thanh toán bị trừ hai lần","status":"open"}],"next_cursor":"3"}}
+[server] {"caller":"local","tool":"search_issues","issue_id":null,"result":"OK"}
+
+tools/call search_issues {"repository":"demo/shop","query":"thanh toán","status":"any","cursor":"3"}
+  isError=false {"is_error":false,"data":{"total":4,"items":[{"issue_id":"SHOP-105","title":"Lỗi thanh toán bằng ví điện tử","status":"open"}],"next_cursor":null}}
+[server] {"caller":"local","tool":"get_issue_status","issue_id":"SHOP-105","result":"OK"}
+
+tools/call get_issue_status {"repository":"demo/shop","issue_id":"SHOP-105"}
+  isError=false {"is_error":false,"data":{"repository":"demo/shop","issue_id":"SHOP-105","title":"Lỗi thanh toán bằng ví điện tử","status":"open","assignee":"an","updated_at":"2026-12-29"}}
+[server] {"caller":"local","tool":"get_issue_status","issue_id":null,"result":"INVALID_INPUT"}
+
+tools/call get_issue_status {"repository":"demo/shop","issue_id":"shop105"}
+  isError=true {"is_error":true,"error":{"code":"INVALID_INPUT","message":"\"issue_id\" sai định dạng. Mã issue, gồm chữ hoa, gạch ngang và số. Ví dụ: SHOP-101","next_step":"Sửa tham số rồi gọi lại một lần. Thiếu thông tin thì hỏi người dùng.","retryable":false}}
+
+resources/read issues://demo/blog/BLOG-7: "{\"id\":\"BLOG-7\",\"title\":\"Ảnh bìa bị méo trên điện thoại\",\"status\":\"open\",\"assignee\":\"chi\",\"updated_at\":\"2026-12-18\",\"body\":\"Ảnh bìa bài viết bị kéo dãn khi xem trên điện thoại.\"}"
+prompts/get bao-cao-issue: "Tìm các issue đang mở trong demo/shop, rồi tóm tắt mỗi issue một dòng kèm mã."
