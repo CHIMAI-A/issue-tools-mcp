@@ -1,0 +1,31 @@
+
+=== 1. Gọi đúng ===
+Người dùng: SHOP-101 của demo/shop đang thế nào?
+Model (kịch bản) -> tool_use toolu_1 get_issue_status {"issue_id":"SHOP-101","repository":"demo/shop"}
+Host -> tool_result toolu_1 is_error=false
+  {"is_error":false,"data":{"repository":"demo/shop","issue_id":"SHOP-101","title":"Nút Thanh toán không phản hồi","status":"open","assignee":"an","updated_at":"2026-12-20"}}
+Yêu cầu sẽ gửi tiếp cho Claude (chưa gửi thật): {"model":"claude-opus-5-6","max_tokens":1024,"tool_choice":{"type":"auto"},"tools":["get_issue_status","search_issues"],"so_tin_nhan":3}
+
+=== 2. Thiếu repository, đọc lỗi rồi gọi lại đúng ===
+Người dùng: BLOG-7 trong demo/blog đang mở hay đóng?
+Model (kịch bản) -> tool_use toolu_2 get_issue_status {"issue_id":"BLOG-7"}
+Host -> tool_result toolu_2 is_error=true
+  {"is_error":true,"error":{"code":"INVALID_INPUT","message":"Thiếu trường \"repository\". Tên repository dạng chủ-sở-hữu/tên, chữ thường. Ví dụ: demo/shop","next_step":"Sửa tham số rồi gọi lại một lần. Thiếu thông tin thì hỏi người dùng.","retryable":false}}
+Model (kịch bản) -> tool_use toolu_3 get_issue_status {"issue_id":"BLOG-7","repository":"demo/blog"}
+Host -> tool_result toolu_3 is_error=false
+  {"is_error":false,"data":{"repository":"demo/blog","issue_id":"BLOG-7","title":"Ảnh bìa bị méo trên điện thoại","status":"open","assignee":"chi","updated_at":"2026-12-18"}}
+
+=== 3. Issue không tồn tại ===
+Người dùng: SHOP-999 của demo/shop xong chưa?
+Model (kịch bản) -> tool_use toolu_4 get_issue_status {"issue_id":"SHOP-999","repository":"demo/shop"}
+Host -> tool_result toolu_4 is_error=true
+  {"is_error":true,"error":{"code":"ISSUE_NOT_FOUND","message":"Không có issue \"SHOP-999\" trong demo/shop.","next_step":"Dùng search_issues để tìm mã đúng, hoặc hỏi lại người dùng. Không đoán mã khác.","retryable":false}}
+
+=== 4. Gọi song song, một đúng một lỗi tạm thời ===
+Người dùng: So sánh SHOP-102 của demo/shop với OPS-1 của demo/offline
+Model (kịch bản) -> tool_use toolu_5 get_issue_status {"issue_id":"SHOP-102","repository":"demo/shop"}
+Model (kịch bản) -> tool_use toolu_6 get_issue_status {"issue_id":"OPS-1","repository":"demo/offline"}
+Host -> tool_result toolu_5 is_error=false
+  {"is_error":false,"data":{"repository":"demo/shop","issue_id":"SHOP-102","title":"Trang thanh toán tải chậm","status":"in_progress","assignee":"binh","updated_at":"2026-12-22"}}
+Host -> tool_result toolu_6 is_error=true
+  {"is_error":true,"error":{"code":"UPSTREAM_TIMEOUT","message":"Hệ thống issue không trả lời (lỗi giả lập).","next_step":"Đây là lỗi tạm thời. Thử lại tối đa 3 lần, sau đó báo người dùng.","retryable":true}}
