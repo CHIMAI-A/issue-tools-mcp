@@ -1,0 +1,22 @@
+{
+  "name": "issue-tools-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bài tập T01-T03: tool schema, MCP server và phân quyền, dùng dữ liệu giả lập",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "t01": "node T01/demo.js",
+    "t02": "node T02/client.js",
+    "t03": "node T03/demo.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "2.6.0",
+    "@modelcontextprotocol/node": "2.1.3",
+    "@modelcontextprotocol/server": "2.6.0",
+    "ajv": "8.21.0"
+  }
+}
