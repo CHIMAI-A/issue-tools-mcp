@@ -1,0 +1,6 @@
+{
+  "ghi_chu": "Luật ở phía host. Tool không có trong danh sách thì bị chặn.",
+  "allow": ["get_issue_status", "search_issues"],
+  "ask": ["add_comment"],
+  "deny": ["delete_issue"]
+}

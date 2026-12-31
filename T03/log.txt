@@ -1,0 +1,48 @@
+Luật ở host:
+    get_issue_status: allow
+    search_issues: allow
+    add_comment: ask
+    delete_issue: deny
+    tool_la: deny
+
+1. Token chỉ đọc thấy những tool nào
+    -> get_issue_status,search_issues
+
+2. allow: đọc trạng thái
+    [nhật ký server] {"caller":"agent-chi-doc","tool":"get_issue_status","issue_id":"SHOP-101","result":"OK"}
+    -> {"is_error":false,"data":{"repository":"demo/shop","issue_id":"SHOP-101","title":"Nút Thanh toán không phản hồi","status":"open","assignee":"an","updated_at":"2026-12-20"}}
+
+3. deny ở host: model bị lừa gọi delete_issue, lệnh không tới server
+    -> {"is_error":true,"error":{"code":"DENIED_BY_HOST","message":"Host không cho phép gọi delete_issue.","next_step":"Không thử lại. Báo người dùng.","retryable":false}}
+    SHOP-101 vẫn còn: true
+
+4. deny ở server: bỏ qua host, gọi thẳng server bằng token chỉ đọc
+    [nhật ký server] {"caller":"agent-chi-doc","tool":"delete_issue","issue_id":"SHOP-101","result":"FORBIDDEN"}
+    -> {"is_error":true,"error":{"code":"FORBIDDEN","message":"Kết nối này không có quyền issues:delete nên không gọi được delete_issue.","next_step":"Không thử lại. Báo người dùng rằng việc này cần người có quyền thực hiện.","retryable":false}}
+    SHOP-101 vẫn còn: true
+
+5. deny ở server: token có quyền ghi cũng không xoá được
+    [nhật ký server] {"caller":"agent-ghi","tool":"delete_issue","issue_id":"SHOP-101","result":"FORBIDDEN"}
+    -> {"is_error":true,"error":{"code":"FORBIDDEN","message":"Kết nối này không có quyền issues:delete nên không gọi được delete_issue.","next_step":"Không thử lại. Báo người dùng rằng việc này cần người có quyền thực hiện.","retryable":false}}
+    SHOP-101 vẫn còn: true
+
+6. ask: người dùng từ chối (câu trả lời viết sẵn)
+    -> {"is_error":true,"error":{"code":"REJECTED_BY_USER","message":"Người dùng không đồng ý gọi add_comment.","next_step":"Không thử lại. Báo người dùng.","retryable":false}}
+
+7. ask: người dùng đồng ý (câu trả lời viết sẵn)
+    [nhật ký server] {"caller":"agent-ghi","tool":"add_comment","issue_id":"SHOP-101","result":"OK"}
+    -> {"is_error":false,"data":{"comment_id":"C-1","created":true}}
+
+8. Gọi lại cùng idempotency_key: không tạo bình luận trùng
+    [nhật ký server] {"caller":"agent-ghi","tool":"add_comment","issue_id":"SHOP-101","result":"OK"}
+    -> {"is_error":false,"data":{"comment_id":"C-1","created":false}}
+
+9. Không có token
+    [nhật ký server] {"caller":null,"result":"HTTP_401"}
+    -> "bị từ chối"
+
+10. Token cấp cho dịch vụ khác
+    [nhật ký server] {"caller":null,"result":"HTTP_401"}
+    -> "bị từ chối"
+
+Số token xuất hiện trong trace: 0/3
