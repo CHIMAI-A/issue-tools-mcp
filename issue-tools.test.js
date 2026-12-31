@@ -85,6 +85,16 @@ test('T03: luật ở host', async () => {
   assert.deepEqual(daGoi, ['add_comment']);
 });
 
+test('Mọi tool ghi đều có idempotency_key, xoá lại không gây thêm tác dụng', () => {
+  for (const t of TOOLS.filter((t) => t.scope !== 'issues:read')) assert.ok(t.schema.properties.idempotency_key, t.name);
+  const s = createStore();
+  const x = { ...S101, idempotency_key: 'xoa-shop-101-1' };
+  assert.deepEqual(runTool(s, TAT_CA, 'delete_issue', x).data, { issue_id: 'SHOP-101', deleted: true, already_deleted: false });
+  assert.deepEqual(runTool(s, TAT_CA, 'delete_issue', x).data, { issue_id: 'SHOP-101', deleted: false, already_deleted: true });
+  assert.equal(ma(runTool(s, TAT_CA, 'delete_issue', { ...x, issue_id: 'SHOP-102' })), 'IDEMPOTENCY_CONFLICT');
+  assert.equal(ma(runTool(s, DOC, 'get_issue_status', { ...S101, issue_id: 'SHOP-102' })), 'OK');
+});
+
 let sv, store, nhatKy, cap;
 before(async () => {
   store = createStore();

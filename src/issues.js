@@ -15,6 +15,7 @@ const goc = JSON.parse(readFileSync(new URL('../data/issues.json', import.meta.u
 export function createStore() {
   const repos = structuredClone(goc);
   const comments = new Map(); // idempotency_key -> bình luận đã tạo
+  const daXoa = new Map(); // idempotency_key -> issue đã xoá
 
   function repo(name) {
     if (name === 'demo/offline') {
@@ -70,10 +71,18 @@ export function createStore() {
       return { comment_id, created: true };
     },
 
-    deleteIssue({ repository, issue_id }) {
+    deleteIssue({ repository, issue_id, idempotency_key }) {
+      const cu = daXoa.get(idempotency_key);
+      if (cu) {
+        if (cu.repository !== repository || cu.issue_id !== issue_id) {
+          throw new ToolError('IDEMPOTENCY_CONFLICT', 'idempotency_key này đã dùng để xoá một issue khác.', 'Tạo khoá mới cho lần xoá mới.');
+        }
+        return { issue_id, deleted: false, already_deleted: true };
+      }
       const found = issue(repository, issue_id);
       repos[repository] = repos[repository].filter((i) => i !== found);
-      return { issue_id, deleted: true };
+      daXoa.set(idempotency_key, { repository, issue_id });
+      return { issue_id, deleted: true, already_deleted: false };
     },
   };
 }

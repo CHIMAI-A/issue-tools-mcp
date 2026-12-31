@@ -27,4 +27,4 @@ npm run t03
 - `src/tools.js`: định nghĩa 4 tool, kiểm tra input, chạy tool.
 - `src/host.js`: nhận `tool_use` của model, trả `tool_result`.
 - `src/server.js`: MCP server, dùng chung cho stdio và HTTP.
-- `issue-tools.test.js`: 8 test tự động.
+- `issue-tools.test.js`: 9 test tự động.

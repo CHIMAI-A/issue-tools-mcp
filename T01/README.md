@@ -33,7 +33,7 @@ Tool chính của bài là `get_issue_status`, định nghĩa ở [src/tools.js]
 
 - Mỗi tool ứng với một ý định của người dùng. Kết nối chỉ đọc thì chỉ thấy 2 tool.
 - `search_issues` trả tối đa 3 kết quả kèm `next_cursor`.
-- `add_comment` cần `idempotency_key`, gọi lại không tạo bình luận trùng. `delete_issue` không có khoá này: xoá lần hai chỉ nhận lỗi `ISSUE_NOT_FOUND`.
+- `add_comment` và `delete_issue` đều cần `idempotency_key`. Gọi lại cùng khoá không tạo bình luận trùng, không xoá thêm lần nữa.
 - `tool_choice` là `auto`, tool đặt `strict: true`. Claude Opus 5.6 trả lỗi 400 nếu ép gọi tool ([Define tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools), đọc 31/12/2026).
 - Schema chỉ dùng từ khoá mà strict mode hỗ trợ ([Schema rules](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules), đọc 31/12/2026).
 

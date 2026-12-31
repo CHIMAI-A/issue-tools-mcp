@@ -39,11 +39,11 @@ ghi('\n1. Token chỉ đọc thấy những tool nào');
 ghi(`    -> ${(await doc.client.listTools()).tools.map((t) => t.name)}`);
 
 await thu('2. allow: đọc trạng thái', () => withPolicy(doc.callTool, async () => false)('get_issue_status', xoa));
-await thu('3. deny ở host: model bị lừa gọi delete_issue, lệnh không tới server', () => withPolicy(ghiDuoc.callTool, async () => true)('delete_issue', xoa));
+await thu('3. deny ở host: model bị lừa gọi delete_issue, lệnh không tới server', () => withPolicy(ghiDuoc.callTool, async () => true)('delete_issue', { ...xoa, idempotency_key: 'xoa-shop-101-1' }));
 conIssue();
-await thu('4. deny ở server: bỏ qua host, gọi thẳng server bằng token chỉ đọc', () => doc.callTool('delete_issue', xoa));
+await thu('4. deny ở server: bỏ qua host, gọi thẳng server bằng token chỉ đọc', () => doc.callTool('delete_issue', { ...xoa, idempotency_key: 'xoa-shop-101-1' }));
 conIssue();
-await thu('5. deny ở server: token có quyền ghi cũng không xoá được', () => ghiDuoc.callTool('delete_issue', xoa));
+await thu('5. deny ở server: token có quyền ghi cũng không xoá được', () => ghiDuoc.callTool('delete_issue', { ...xoa, idempotency_key: 'xoa-shop-101-1' }));
 conIssue();
 
 const binhLuan = { repository: 'demo/shop', issue_id: 'SHOP-101', body: 'Đã nhận, đang kiểm tra.', idempotency_key: 'shop-101-nhan-1' };
