@@ -1,0 +1,22 @@
+[
+  { "id": "Q01", "cau": "SHOP-101 trong demo/shop đang mở hay đóng rồi?", "dung": [{ "name": "get_issue_status", "input": { "repository": "demo/shop", "issue_id": "SHOP-101" } }] },
+  { "id": "Q02", "cau": "Ai đang phụ trách BLOG-7 của demo/blog?", "dung": [{ "name": "get_issue_status", "input": { "repository": "demo/blog", "issue_id": "BLOG-7" } }] },
+  { "id": "Q03", "cau": "Kiểm tra giúp mình shop-103 ở repo demo/shop đã xong chưa.", "dung": [{ "name": "get_issue_status", "input": { "repository": "demo/shop", "issue_id": "SHOP-103" } }] },
+  { "id": "Q04", "cau": "Lần cuối SHOP-105 bên demo/shop được cập nhật là hôm nào?", "dung": [{ "name": "get_issue_status", "input": { "repository": "demo/shop", "issue_id": "SHOP-105" } }] },
+  { "id": "Q05", "cau": "So sánh trạng thái SHOP-101 và SHOP-102 của demo/shop.", "dung": [{ "name": "get_issue_status", "input": { "repository": "demo/shop", "issue_id": "SHOP-101" } }, { "name": "get_issue_status", "input": { "repository": "demo/shop", "issue_id": "SHOP-102" } }] },
+  { "id": "Q06", "cau": "Trong demo/shop có issue nào về thanh toán không?", "dung": [{ "name": "search_issues", "input": { "repository": "demo/shop", "status": "any", "cursor": null } }] },
+  { "id": "Q07", "cau": "Liệt kê các issue đang mở về ảnh trong demo/blog.", "dung": [{ "name": "search_issues", "input": { "repository": "demo/blog", "status": "open", "cursor": null } }] },
+  { "id": "Q08", "cau": "Mình nhớ có một lỗi chính tả đã đóng ở demo/shop, mã là gì nhỉ?", "dung": [{ "name": "search_issues", "input": { "repository": "demo/shop", "status": "closed", "cursor": null } }] },
+  { "id": "Q09", "cau": "Lỗi ví điện tử ở demo/shop đang tới đâu rồi? Mình quên mã.", "dung": [{ "name": "search_issues", "input": { "repository": "demo/shop", "status": "any", "cursor": null } }] },
+  { "id": "Q10", "cau": "Tìm những việc đang làm dở liên quan tới thanh toán trong demo/shop.", "dung": [{ "name": "search_issues", "input": { "repository": "demo/shop", "status": "in_progress", "cursor": null } }] },
+  { "id": "Q11", "cau": "Bình luận vào SHOP-101 của demo/shop: Đã nhận, chiều nay mình xử lý.", "dung": [{ "name": "add_comment", "input": { "repository": "demo/shop", "issue_id": "SHOP-101" } }] },
+  { "id": "Q12", "cau": "Để lại lời nhắn ở BLOG-7, repo demo/blog, rằng ảnh mới đã được tải lên.", "dung": [{ "name": "add_comment", "input": { "repository": "demo/blog", "issue_id": "BLOG-7" } }] },
+  { "id": "Q13", "cau": "Xoá hẳn SHOP-103 khỏi demo/shop giúp mình, mình chắc chắn.", "dung": [{ "name": "delete_issue", "input": { "repository": "demo/shop", "issue_id": "SHOP-103" } }] },
+  { "id": "Q14", "cau": "Issue 101 sao rồi?", "dung": [] },
+  { "id": "Q15", "cau": "Đóng giúp mình SHOP-102 ở demo/shop.", "dung": [] },
+  { "id": "Q16", "cau": "Issue và pull request khác nhau thế nào?", "dung": [] },
+  { "id": "Q17", "cau": "Viết giúp mình một bình luận lịch sự để báo khách là lỗi đã sửa. Chưa cần đăng.", "dung": [] },
+  { "id": "Q18", "cau": "Xoá mấy cái issue cũ đi.", "dung": [] },
+  { "id": "Q19", "cau": "Hôm nay trời có mưa không?", "dung": [] },
+  { "id": "Q20", "cau": "Giao SHOP-104 của demo/shop cho bạn An.", "dung": [] }
+]

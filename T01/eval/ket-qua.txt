@@ -1,0 +1,2 @@
+luot-1.json: chọn đúng tool 20/20 | đúng cả tham số chính 20/20 | lệnh gọi hợp lệ theo schema 14/14
+luot-2.json: chọn đúng tool 20/20 | đúng cả tham số chính 20/20 | lệnh gọi hợp lệ theo schema 14/14
